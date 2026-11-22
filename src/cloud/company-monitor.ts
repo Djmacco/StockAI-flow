@@ -29,7 +29,7 @@ export interface MonitorOverview {
   };
 }
 export interface MonitorInventory {
-  products: { id: string; name: string; sku: string; barcode: string; quantity: number; minimumStock: number; unit: string; updatedAt: string }[];
+  products: { id: string; name: string; sku: string; barcode: string; sellingPrice: number; quantity: number; minimumStock: number; unit: string; updatedAt: string }[];
   productCount: number; nextProductOffset: number | null;
   movements: { id: string; productName: string; type: string; quantity: number; createdAt: string; reason: string; userName: string }[];
   movementTotals: { received: number; removed: number; count: number };
@@ -124,13 +124,14 @@ export function getMonitorOverview() {
   return call<MonitorOverview>('/company/overview');
 }
 
-export function getMonitorInventory(filters: { from?: string; to?: string; cursor?: string | null; limit?: number; productOffset?: number; productLimit?: number } = {}) {
+export function getMonitorInventory(filters: { from?: string; to?: string; cursor?: string | null; limit?: number; productOffset?: number; productLimit?: number; productSearch?: string } = {}) {
   const params = new URLSearchParams({ limit: String(filters.limit ?? 50) });
   if (filters.from) params.set('from', filters.from);
   if (filters.to) params.set('to', filters.to);
   if (filters.cursor) params.set('cursor', filters.cursor);
   if (filters.productOffset != null) params.set('productOffset', String(filters.productOffset));
   if (filters.productLimit != null) params.set('productLimit', String(filters.productLimit));
+  if (filters.productSearch?.trim()) params.set('productSearch', filters.productSearch.trim());
   return call<MonitorInventory>(`/company/inventory?${params}`);
 }
 
