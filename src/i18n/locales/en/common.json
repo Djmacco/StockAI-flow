@@ -44,12 +44,30 @@
     "insights": "AI insights",
     "voice": "Voice assistant",
     "counts": "Stock count",
-    "documents": "Invoices & quotes"
+    "documents": "Invoices & quotes",
+    "help": "Help & Resources"
   },
   "roles": {
     "ADMIN": "Administrator",
     "MANAGER": "Manager",
     "CASHIER": "Cashier"
+  },
+  "help": {
+    "title": "Help & Resources",
+    "subtitle": "Learn StockFlow AI, get support, and find our official channels.",
+    "learnEyebrow": "Learn StockFlow",
+    "learnTitle": "Learn how to use the app",
+    "learnText": "A guided video will walk through the main tools, from managing products and stock to recording sales and reviewing reports.",
+    "videoComingTitle": "The tutorial video is being prepared",
+    "videoComingText": "When it is ready, you will be able to play it here, with French narration and captions.",
+    "contactTitle": "Contact support",
+    "contactText": "If you have difficulty using the app, contact your StockFlow provider. Include what you were doing and what happened so they can help faster.",
+    "emailSupport": "Email support",
+    "socialTitle": "Follow Macfusion Tech",
+    "socialText": "Follow our official pages for StockFlow news, tips, and announcements.",
+    "aboutTitle": "About the app",
+    "aboutText": "StockFlow AI helps businesses manage products, inventory, purchases, customers, sales, and reports. The web app lets administrators monitor company activity from a phone or browser.",
+    "webEdition": "Web edition"
   },
   "methods": {
     "CASH": "Cash",

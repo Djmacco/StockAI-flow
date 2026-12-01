@@ -1,6 +1,6 @@
 import {
   AlertTriangle, Boxes, Check, CloudOff, Crown, Database, Download, LayoutDashboard, LogOut, Mic, Moon, RefreshCw, ScanLine,
-  Lightbulb, Settings as SettingsIcon, ShoppingCart, Sun, Truck, Users, BarChart3, ArrowLeftRight, PackageSearch, Circle, ClipboardCheck, FileText, Eye,
+  Lightbulb, Settings as SettingsIcon, ShoppingCart, Sun, Truck, Users, BarChart3, ArrowLeftRight, PackageSearch, Circle, ClipboardCheck, FileText, Eye, CircleHelp,
 } from 'lucide-react';
 import { type ReactNode, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -24,6 +24,7 @@ const NAV = [
   { to: '/documents', key: 'documents', icon: FileText, perm: 'sales.read' },
   { to: '/reports', key: 'reports', icon: BarChart3, perm: 'reports.read' },
   { to: '/company', key: 'companyMonitor', icon: Eye, perm: null, webOnly: true },
+  { to: '/help', key: 'help', icon: CircleHelp, perm: null },
   { to: '/scan', key: 'scan', icon: ScanLine, perm: 'inventory.adjust', premium: true },
   { to: '/settings', key: 'settings', icon: SettingsIcon, perm: null },
 ] as const;
@@ -140,7 +141,7 @@ function MobileNav() {
   const { permissions: perms, desktop } = useApp();
   // Keep the phone dock focused on the four pages owners and staff open most.
   // Each entry uses the same route and permission as the desktop sidebar.
-  const items = [NAV[0], NAV[4], NAV[3], NAV[10]]
+  const items = [NAV[0], NAV[4], NAV[3], NAV[10], NAV[12]]
     .filter((item) => (!item.perm || perms.has(item.perm)) && (!('webOnly' in item && item.webOnly) || !desktop));
   return <nav aria-label={t('nav.primary', { defaultValue: 'Main navigation' })} style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }} className="mobile-bottom-nav z-30 grid shrink-0 border-t border-line bg-surface px-3 pt-2 backdrop-blur md:hidden">
     {items.map((item) => <NavLink key={item.to} to={item.to} end={item.to === '/'} className={({ isActive }) => cn('mobile-nav-link flex min-h-[58px] flex-col items-center justify-center gap-1 rounded-xl px-1 text-[10px] font-semibold transition-all active:scale-95', isActive ? 'is-active text-brand' : 'text-faint hover:bg-muted')}>

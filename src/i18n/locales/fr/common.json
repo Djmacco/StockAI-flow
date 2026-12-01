@@ -44,12 +44,30 @@
     "insights": "Insights IA",
     "voice": "Assistant vocal",
     "counts": "Inventaire",
-    "documents": "Factures & proformas"
+    "documents": "Factures & proformas",
+    "help": "Aide et ressources"
   },
   "roles": {
     "ADMIN": "Administrateur",
     "MANAGER": "Gérant",
     "CASHIER": "Caissier"
+  },
+  "help": {
+    "title": "Aide et ressources",
+    "subtitle": "Découvrez StockFlow AI, obtenez de l’aide et retrouvez nos canaux officiels.",
+    "learnEyebrow": "Découvrir StockFlow",
+    "learnTitle": "Apprendre à utiliser l’application",
+    "learnText": "Une vidéo guidée présentera les outils principaux : gestion des produits et des stocks, ventes et consultation des rapports.",
+    "videoComingTitle": "La vidéo de formation est en préparation",
+    "videoComingText": "Lorsqu’elle sera prête, vous pourrez la regarder ici, avec une narration en français et des sous-titres.",
+    "contactTitle": "Contacter l’assistance",
+    "contactText": "Si vous rencontrez une difficulté, contactez votre fournisseur StockFlow. Indiquez l’action effectuée et le résultat obtenu pour faciliter le diagnostic.",
+    "emailSupport": "Envoyer un e-mail à l’assistance",
+    "socialTitle": "Suivre Macfusion Tech",
+    "socialText": "Suivez nos pages officielles pour recevoir les actualités, conseils et annonces de StockFlow.",
+    "aboutTitle": "À propos de l’application",
+    "aboutText": "StockFlow AI aide les commerces à gérer leurs produits, stocks, achats, clients, ventes et rapports. L’application web permet aux administrateurs de consulter l’activité de l’entreprise depuis un téléphone ou un navigateur.",
+    "webEdition": "Version web"
   },
   "methods": {
     "CASH": "Espèces",

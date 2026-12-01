@@ -21,6 +21,7 @@ const Scan = lazy(() => import('./pages/Scan').then((m) => ({ default: m.Scan })
 const StockCount = lazy(() => import('./pages/StockCount').then((m) => ({ default: m.StockCount })));
 const SettingsPage = lazy(() => import('./pages/Settings').then((m) => ({ default: m.SettingsPage })));
 const CompanyMonitor = lazy(() => import('./pages/CompanyMonitor').then((m) => ({ default: m.CompanyMonitor })));
+const HelpResources = lazy(() => import('./pages/HelpResources').then((m) => ({ default: m.HelpResources })));
 
 export default function App() {
   const { ready, bootError, user, setupNeeded, recoveryKey } = useApp();
@@ -46,6 +47,7 @@ export default function App() {
           <Route path="documents" element={<Documents />} />
           <Route path="reports" element={<Reports />} />
           <Route path="company" element={<CompanyMonitor />} />
+          <Route path="help" element={<HelpResources />} />
           <Route path="scan" element={<Scan />} />
           <Route path="settings" element={<SettingsPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
