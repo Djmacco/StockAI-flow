@@ -4,7 +4,7 @@ import { getSetting, setSetting } from '../services/settings';
 
 /**
  * SIGNED ENTITLEMENTS
- * The backend (after verifying the Notch Pay transaction server-side) signs a payload with
+ * The backend (after verifying the payment transaction server-side) signs a payload with
  * its Ed25519 PRIVATE key. The desktop only knows the PUBLIC key, so it can verify the token
  * offline but can never forge one. `premium = true` is never stored anywhere.
  *

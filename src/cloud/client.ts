@@ -116,9 +116,9 @@ export class CloudClient {
   }
 
   // ------------------------------------------------------------------ subscription (payment is verified by the BACKEND only)
-  /** Starts a Notch Pay mobile-money charge: the customer receives a PIN prompt on their phone. No account needed. */
+  /** Starts a Fapshi mobile-money charge. No account needed. */
   async startPayment(provider: 'MTN_MOMO' | 'ORANGE_MONEY', phone: string): Promise<PaymentStart> {
-    const r = await this.request<PaymentStart>('/payments/notchpay/create', { method: 'POST', body: JSON.stringify({ plan: 'PREMIUM', provider, phone, deviceId: this.deviceId }) }, 'none');
+    const r = await this.request<PaymentStart>('/payments/fapshi/create', { method: 'POST', body: JSON.stringify({ plan: 'PREMIUM', provider, phone, deviceId: this.deviceId }) }, 'none');
     if (r.deviceToken) await setSetting(this.db, 'cloud_device_token', r.deviceToken);
     return r;
   }

@@ -669,7 +669,7 @@
     "how1": "Choisissez MTN MoMo ou Orange Money.",
     "how2": "Saisissez votre numéro de téléphone puis touchez « Payer ».",
     "how3": "Validez avec votre code PIN sur le téléphone : Premium s'active automatiquement.",
-    "verifyNote": "Le paiement est vérifié par nos serveurs auprès de Notch Pay. Premium ne s'active qu'après confirmation signée.",
+    "verifyNote": "Le paiement est vérifié par nos serveurs auprès de Fapshi. Premium ne s'active qu'après confirmation signée.",
     "timedOut": "Le délai est dépassé sans confirmation.",
     "server": "Options développeur",
     "serverExplain": "Adresse du serveur StockFlow (backend en ligne). Réservé au développement : dans la version finale, l'adresse est intégrée à l'application et cette section n'apparaît pas.",

@@ -136,7 +136,7 @@ function PaymentModal({ onClose }: { onClose: () => void }) {
     timer.current = setInterval(async () => {
       try { if (await check(reference)) return; } catch { /* offline for a moment: keep waiting */ }
       if (Date.now() - started > WAIT_SECONDS * 1000) { stop(); setError(t('subscription.timedOut')); setStep('failed'); }
-    }, 4000);
+    }, 12_000);
   };
 
   const pay = useAction(async () => {

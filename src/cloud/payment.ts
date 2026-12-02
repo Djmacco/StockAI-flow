@@ -17,7 +17,7 @@ export type PaymentResult = 'ACTIVE' | 'PENDING' | 'FAILED';
 const PENDING_TTL_MS = 24 * 3600 * 1000;
 
 /**
- * 1) validates the phone locally, 2) asks the BACKEND to create the Notch Pay charge (the customer gets the
+ * 1) validates the phone locally, 2) asks the BACKEND to create the Fapshi charge (the customer gets the
  * PIN prompt on their phone), 3) remembers the reference so a paid-but-not-yet-confirmed payment can still be
  * verified later (even after closing the app).
  */
