@@ -36,6 +36,10 @@ export interface MonitorInventory {
   nextCursor: string | null;
 }
 export interface MonitorAccount { name: string; fullName: string; email: string }
+export type MonitorPaymentProvider = 'MTN_MOMO' | 'ORANGE_MONEY';
+export type MonitorBillingPeriod = 'MONTHLY' | 'QUARTERLY';
+export interface MonitorPaymentStart { reference: string; status: 'PENDING'; message: string; deviceId: string }
+export interface MonitorPaymentStatus { status: 'ACTIVE' | 'PENDING' | 'FAILED'; expiresAt: string | null }
 const ACCOUNT_KEY = 'stockflow.company-monitor.account';
 
 function deviceId() {
@@ -140,4 +144,15 @@ export async function monitorLogout() {
   try {
     if (refreshToken) await call('/auth/logout', { method: 'POST', body: JSON.stringify({ refreshToken }) }, false);
   } finally { clearMonitorSession(); }
+}
+
+export function startMonitorSubscriptionPayment(input: { provider: MonitorPaymentProvider; phone: string; billingPeriod: MonitorBillingPeriod }) {
+  return call<MonitorPaymentStart>('/payments/fapshi/web/create', {
+    method: 'POST', body: JSON.stringify(input),
+  });
+}
+
+export function getMonitorSubscriptionPayment(reference: string) {
+  const params = new URLSearchParams({ reference });
+  return call<MonitorPaymentStatus>(`/payments/fapshi/web/status?${params}`);
 }
